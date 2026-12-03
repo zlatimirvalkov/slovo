@@ -1,6 +1,6 @@
 # Slovo
 
-**Your voice, wherever you type.**
+**Your Slovo, wherever you type.**
 
 Slovo turns your voice into text wherever you type, in Bulgarian or English. It works with a server run by someone you trust.
 

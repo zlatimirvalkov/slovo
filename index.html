@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slovo – Your voice, wherever you type</title>
-<meta name="description" content="Slovo turns your voice into text wherever you type, in Bulgarian or English. Speech recognition runs on a PC you trust.">
+<title>Your Slovo, wherever you type</title>
+<meta name="description" content="Slovo turns your voice into text, in Bulgarian or English. Speech recognition runs on a personal server you can trust.">
 <link rel="icon" href="icon.png">
 <style>
   :root {
@@ -85,7 +85,7 @@
   <div class="wrap hero">
     <img src="icon.png" alt="Slovo icon" width="112" height="112">
     <p class="glag" aria-hidden="true">Ⱄ Ⰾ Ⱁ Ⰲ Ⱁ</p>
-    <h1>Your voice, wherever you type.</h1>
+    <h1>Your Slovo, wherever you type.</h1>
     <p class="lead">Hold a key and speak in Bulgarian or English. Your words appear wherever you're typing. You can also turn meeting recordings into text.</p>
     <a class="btn" id="dl" href="https://github.com/zlatimirvalkov/slovo/releases/latest">Download for Windows</a>
     <p class="meta" id="dlMeta">Windows 10 or 11</p>
@@ -107,7 +107,7 @@
         </li>
         <li>
           <h3>Open Slovo and follow the steps</h3>
-          <p>It guides you through installing Tailscale, signing in (or creating a free account) and accepting your invite. The server owner approves you once, and you're in.</p>
+          <p>It guides you through installing Tailscale, signing in (or creating a free account) and accepting your invite. The server administrator approves you once, and you're in.</p>
         </li>
       </ol>
       <div class="note"><strong>Windows may warn you when you open the installer.</strong> Slovo is a small personal project and isn't signed with a paid certificate yet. If you see "Windows protected your PC", choose <strong>More info</strong>, then <strong>Run anyway</strong>.</div>
@@ -115,16 +115,16 @@
 
     <section>
       <h2>How it works</h2>
-      <p class="sub">Hold <kbd>Right Ctrl</kbd> to speak Bulgarian or <kbd>Right Shift</kbd> to speak English, then let go. The text is pasted into whatever you were typing in.</p>
+      <p class="sub">Hold dedicated hotkeys for Bulgarian and English (by default <kbd>Right Ctrl</kbd> for Bulgarian and <kbd>Right Shift</kbd> for English). Letting go places the transcribed text into the active typing window.</p>
     </section>
 
     <section id="privacy">
       <h2>Privacy</h2>
-      <p class="sub">The server processes your audio without saving it; your history stays on your device.</p>
+      <p class="sub">The server processes your audio in memory without saving it. Your history stays on your device only.</p>
       <div class="cards">
-        <div class="card"><h3>Private connection</h3><p>Your audio travels over a private, encrypted connection (Tailscale) to the server. It is turned into text in memory, and the text is sent back to your device.</p></div>
+        <div class="card"><h3>Private connection</h3><p>Your audio travels over a private, encrypted connection (Tailscale) to the server. It is turned into text and is sent back to your device.</p></div>
         <div class="card"><h3>Nothing saved on the server</h3><p>The server keeps no audio and no text. Your dictations and transcripts are stored on your device only, and nothing syncs between devices.</p></div>
-        <div class="card"><h3>You are in control</h3><p>Delete your history any time, or let Slovo delete it automatically. The server owner can see who connected and when, and how long the audio was, but not what was said.</p></div>
+        <div class="card"><h3>You are in control</h3><p>Delete your history any time, or let Slovo delete it automatically. The server administrator can see who connected and when, and how long the audio was, but not what was said.</p></div>
         <div class="card"><h3>Updates</h3><p>Slovo checks GitHub for updates. GitHub can see your IP address, but your dictations, transcripts and settings are not sent.</p></div>
       </div>
     </section>
