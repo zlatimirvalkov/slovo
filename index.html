@@ -89,7 +89,7 @@
     <p class="lead">Hold a key and speak in Bulgarian or English. Your words appear wherever you're typing. You can also turn meeting recordings into text.</p>
     <a class="btn" id="dl" href="https://github.com/zlatimirvalkov/slovo/releases/latest">Download for Windows</a>
     <p class="meta" id="dlMeta">Windows 10 or 11</p>
-    <p class="also">Mac version: coming soon.</p>
+    <p class="also">Also available for <a id="dlOther" href="https://github.com/zlatimirvalkov/slovo/releases/latest">Mac</a>.</p>
   </div>
 
   <div class="wrap" id="start">
@@ -99,7 +99,7 @@
       <ol class="steps">
         <li>
           <h3>Install Slovo</h3>
-          <p>Download it above and run the installer.</p>
+          <p>Download it above and open it. On a Mac, drag Slovo into your Applications folder.</p>
         </li>
         <li>
           <h3>Ask for your invite</h3>
@@ -111,6 +111,7 @@
         </li>
       </ol>
       <div class="note"><strong>Windows may warn you when you open the installer.</strong> Slovo is a small personal project and isn't signed with a paid certificate yet. If you see "Windows protected your PC", choose <strong>More info</strong>, then <strong>Run anyway</strong>.</div>
+      <div class="note"><strong>On a Mac, Slovo asks for two permissions the first time:</strong> Microphone and Accessibility. The Permissions page in Settings walks you through it. On macOS 27, Accessibility is called "Device Control and Data Access".</div>
     </section>
 
     <section>
@@ -136,18 +137,29 @@
 </footer>
 
 <script>
-  // Point the button at the newest installer in the GitHub release, if there is one.
+  // Point the button at the newest installer for the visitor's computer (Mac or Windows) in the GitHub release,
+  // and offer the other one underneath. Without JavaScript or a release, the plain releases link stays.
   (function () {
-    var btn = document.getElementById('dl'), meta = document.getElementById('dlMeta');
+    var btn = document.getElementById('dl'), meta = document.getElementById('dlMeta'), other = document.getElementById('dlOther');
+    var isMac = /Mac/i.test(navigator.platform || '') && !/iPhone|iPad|iPod/i.test(navigator.userAgent || '') && !(navigator.maxTouchPoints > 1);
+    var mb = function (a) { return Math.round(a.size / 1048576) + ' MB'; };
     fetch('https://api.github.com/repos/zlatimirvalkov/slovo/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (rel) {
         if (!rel || !rel.assets) return;
         var exe = rel.assets.filter(function (a) { return /\.exe$/i.test(a.name); })[0];
-        if (!exe) return;
-        btn.href = exe.browser_download_url;
-        var mb = Math.round(exe.size / 1048576);
-        meta.textContent = 'Version ' + String(rel.tag_name || '').replace(/^v/, '') + ' · Windows 10 or 11 · ' + mb + ' MB';
+        var dmg = rel.assets.filter(function (a) { return /\.dmg$/i.test(a.name); })[0];
+        var ver = 'Version ' + String(rel.tag_name || '').replace(/^v/, '');
+        var win = exe && { label: 'Windows', href: exe.browser_download_url, text: ver + ' · Windows 10 or 11 · ' + mb(exe) };
+        var mac = dmg && { label: 'Mac', href: dmg.browser_download_url, text: ver + ' · Mac, Apple silicon and Intel · ' + mb(dmg) };
+        var main = (isMac ? mac : win) || win || mac;
+        var rest = main === win ? mac : win;
+        if (!main) return;
+        btn.href = main.href;
+        btn.textContent = 'Download for ' + main.label;
+        meta.textContent = main.text;
+        if (rest) { other.textContent = rest.label; other.href = rest.href; }
+        else other.parentNode.hidden = true;
       })
       .catch(function () { /* the plain releases link stays */ });
   })();
